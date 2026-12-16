@@ -1,0 +1,684 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Docko design system — unified skeuomorphic bento canvas.
+ * Off-white background, layered shadows, glass highlights, and vibrant micro-interactions.
+ * All colors are oklch tokens.
+ */
+
+@theme inline {
+  --font-logo: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 3px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 5px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 16px);
+  --radius-4xl: calc(var(--radius) + 24px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --color-clay: var(--clay);
+  --color-sky: var(--sky);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+:root {
+  --radius: 1.25rem;
+
+  --background: oklch(0.992 0.002 260);
+  --foreground: oklch(0.24 0.014 265);
+
+  --surface: oklch(1 0 0);
+  --surface-sunken: oklch(0.975 0.002 260);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.014 265);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.24 0.014 265);
+
+  --primary: oklch(0.65 0.18 250);
+  --primary-foreground: oklch(0.99 0.003 250);
+  --primary-soft: oklch(0.92 0.05 250);
+
+  --secondary: oklch(0.962 0.005 260);
+  --secondary-foreground: oklch(0.3 0.014 265);
+
+  --muted: oklch(0.965 0.004 260);
+  --muted-foreground: oklch(0.52 0.014 262);
+
+  --accent: oklch(0.955 0.012 250);
+  --accent-foreground: oklch(0.3 0.02 255);
+  --accent-soft: oklch(0.94 0.05 80);
+
+  --success: oklch(0.62 0.1 160);
+  --success-foreground: oklch(0.99 0.003 160);
+  --success-soft: oklch(0.955 0.03 160);
+
+  --warning: oklch(0.72 0.12 62);
+  --warning-foreground: oklch(0.22 0.03 62);
+  --warning-soft: oklch(0.96 0.04 70);
+
+  --destructive: oklch(0.58 0.14 22);
+  --destructive-foreground: oklch(0.99 0.003 22);
+  --destructive-soft: oklch(0.955 0.028 22);
+
+  --clay: oklch(0.72 0.09 40);
+  --sky: oklch(0.8 0.075 225);
+
+  --border: oklch(0.918 0.005 260);
+  --input: oklch(0.905 0.006 260);
+  --ring: oklch(0.66 0.1 250);
+
+  --chart-1: oklch(0.58 0.13 250);
+  --chart-2: oklch(0.66 0.09 190);
+  --chart-3: oklch(0.66 0.1 160);
+  --chart-4: oklch(0.75 0.11 70);
+  --chart-5: oklch(0.62 0.12 300);
+
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0.28 0.014 265);
+  --sidebar-primary: oklch(0.58 0.13 250);
+  --sidebar-primary-foreground: oklch(0.99 0.003 250);
+  --sidebar-accent: oklch(0.955 0.012 250);
+  --sidebar-accent-foreground: oklch(0.3 0.02 255);
+  --sidebar-border: oklch(0.92 0.005 260);
+  --sidebar-ring: oklch(0.66 0.1 250);
+
+  --raise-1:
+    0 1px 1px oklch(0.24 0.02 265 / 0.04),
+    0 2px 4px oklch(0.24 0.02 265 / 0.04),
+    0 8px 20px -8px oklch(0.24 0.02 265 / 0.08);
+  --raise-2:
+    0 1px 1px oklch(0.24 0.02 265 / 0.05),
+    0 4px 10px oklch(0.24 0.02 265 / 0.05),
+    0 18px 34px -14px oklch(0.24 0.02 265 / 0.12);
+  --inset-top: inset 0 1px 0 oklch(1 0 0 / 0.9);
+  --press: inset 0 2px 6px oklch(0.24 0.02 265 / 0.1);
+
+  --shadow-soft:
+    0 1px 2px oklch(0.3 0.03 150 / 0.05),
+    0 8px 20px -12px oklch(0.3 0.03 150 / 0.16);
+  --shadow-lift:
+    0 2px 4px oklch(0.3 0.03 150 / 0.06),
+    0 24px 48px -24px oklch(0.3 0.03 150 / 0.28);
+  --shadow-inset: inset 0 1px 0 oklch(1 0 0 / 0.9);
+  --gradient-warm: linear-gradient(
+    160deg,
+    oklch(1 0 0) 0%,
+    oklch(0.985 0.002 260) 100%
+  );
+  --gradient-field: linear-gradient(
+    135deg,
+    oklch(0.58 0.13 250) 0%,
+    oklch(0.46 0.098 158) 100%
+  );
+  --gradient-sun: linear-gradient(
+    135deg,
+    oklch(0.86 0.13 85) 0%,
+    oklch(0.75 0.14 55) 100%
+  );
+}
+
+.dark {
+  --background: oklch(0.19 0.012 265);
+  --foreground: oklch(0.965 0.004 260);
+
+  --surface: oklch(0.235 0.014 265);
+  --surface-sunken: oklch(0.21 0.012 265);
+
+  --card: oklch(0.235 0.014 265);
+  --card-foreground: oklch(0.965 0.004 260);
+  --popover: oklch(0.235 0.014 265);
+  --popover-foreground: oklch(0.965 0.004 260);
+
+  --primary: oklch(0.7 0.12 250);
+  --primary-foreground: oklch(0.2 0.02 250);
+  --primary-soft: oklch(0.3 0.05 250);
+
+  --secondary: oklch(0.29 0.014 265);
+  --secondary-foreground: oklch(0.95 0.004 260);
+
+  --muted: oklch(0.29 0.014 265);
+  --muted-foreground: oklch(0.72 0.012 262);
+
+  --accent: oklch(0.3 0.02 255);
+  --accent-foreground: oklch(0.95 0.004 260);
+  --accent-soft: oklch(0.32 0.05 70);
+
+  --success: oklch(0.72 0.11 160);
+  --success-foreground: oklch(0.2 0.03 160);
+  --success-soft: oklch(0.3 0.05 160);
+
+  --warning: oklch(0.78 0.11 70);
+  --warning-foreground: oklch(0.22 0.03 62);
+  --warning-soft: oklch(0.32 0.05 70);
+
+  --destructive: oklch(0.66 0.14 22);
+  --destructive-foreground: oklch(0.2 0.03 22);
+  --destructive-soft: oklch(0.3 0.05 22);
+
+  --clay: oklch(0.68 0.08 40);
+  --sky: oklch(0.72 0.07 225);
+
+  --border: oklch(1 0 0 / 0.1);
+  --input: oklch(1 0 0 / 0.14);
+  --ring: oklch(0.6 0.1 250);
+
+  --sidebar: oklch(0.21 0.012 265);
+  --sidebar-foreground: oklch(0.95 0.004 260);
+  --sidebar-primary: oklch(0.7 0.12 250);
+  --sidebar-primary-foreground: oklch(0.2 0.02 250);
+  --sidebar-accent: oklch(0.3 0.02 255);
+  --sidebar-accent-foreground: oklch(0.95 0.004 260);
+  --sidebar-border: oklch(1 0 0 / 0.1);
+  --sidebar-ring: oklch(0.6 0.1 250);
+
+  --raise-1: 0 1px 1px oklch(0 0 0 / 0.3), 0 8px 20px -10px oklch(0 0 0 / 0.5);
+  --raise-2:
+    0 2px 4px oklch(0 0 0 / 0.35), 0 20px 38px -16px oklch(0 0 0 / 0.55);
+  --inset-top: inset 0 1px 0 oklch(1 0 0 / 0.06);
+
+  --shadow-soft:
+    0 1px 2px oklch(0 0 0 / 0.3), 0 8px 20px -12px oklch(0 0 0 / 0.45);
+  --shadow-lift:
+    0 2px 4px oklch(0 0 0 / 0.35), 0 24px 48px -24px oklch(0 0 0 / 0.6);
+  --shadow-inset: inset 0 1px 0 oklch(1 0 0 / 0.06);
+  --gradient-warm: linear-gradient(
+    160deg,
+    oklch(0.24 0.014 265) 0%,
+    oklch(0.2 0.012 265) 100%
+  );
+  --gradient-field: linear-gradient(
+    135deg,
+    oklch(0.55 0.12 250) 0%,
+    oklch(0.42 0.09 158) 100%
+  );
+  --gradient-sun: linear-gradient(
+    135deg,
+    oklch(0.7 0.12 85) 0%,
+    oklch(0.6 0.13 55) 100%
+  );
+}
+
+@layer base {
+  @keyframes scan {
+    0% {
+      top: 0%;
+    }
+    50% {
+      top: 100%;
+    }
+    100% {
+      top: 0%;
+    }
+  }
+
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    overflow-x: hidden;
+    position: relative;
+    margin: 0;
+    padding: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Universal font family inheritance across all form controls and interactive elements */
+  input,
+  button,
+  textarea,
+  select,
+  optgroup,
+  dialog {
+    font-family: var(--font-sans) !important;
+  }
+
+  /* Unified font family for all placeholders */
+  ::placeholder,
+  input::placeholder,
+  textarea::placeholder {
+    font-family: var(--font-sans) !important;
+  }
+
+  /* Unified font family for map popups and tooltips */
+  .leaflet-container,
+  .leaflet-popup,
+  .leaflet-popup-content {
+    font-family: var(--font-sans) !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Bento card: paper surface, soft depth, top highlight */
+@utility bento {
+  position: relative;
+  border-radius: var(--radius-3xl);
+  background: var(--gradient-warm);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-soft), var(--shadow-inset);
+  overflow: hidden;
+}
+
+@utility bento-dark {
+  position: relative;
+  border-radius: var(--radius-3xl);
+  background: var(--gradient-field);
+  color: var(--color-primary-foreground);
+  border: 1px solid oklch(1 0 0 / 0.12);
+  box-shadow:
+    var(--shadow-lift),
+    inset 0 1px 0 oklch(1 0 0 / 0.18);
+  overflow: hidden;
+}
+
+/* Raised bento surface */
+@utility raised {
+  background-color: var(--color-surface);
+  box-shadow: var(--raise-1), var(--inset-top);
+  border: 1px solid var(--color-border);
+}
+
+@utility raised-lg {
+  background-color: var(--color-surface);
+  box-shadow: var(--raise-2), var(--inset-top);
+  border: 1px solid var(--color-border);
+}
+
+@utility sunken {
+  background-color: var(--color-surface-sunken);
+  box-shadow: var(--press);
+}
+
+/* Gentle lift on hover, physical press on click */
+@utility lift {
+  transition:
+    transform 240ms var(--ease-soft),
+    box-shadow 240ms var(--ease-soft);
+  will-change: transform;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift), var(--shadow-inset);
+  }
+
+  &:active {
+    transform: translateY(-1px) scale(0.995);
+  }
+}
+
+@utility press {
+  transition:
+    transform 180ms var(--ease-bounce),
+    box-shadow 180ms var(--ease-bounce),
+    background-color 180ms var(--ease-bounce);
+
+  &:active {
+    transform: scale(0.94);
+  }
+}
+
+@utility grain-glow {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    background:
+      radial-gradient(
+        40% 40% at 20% 20%,
+        oklch(0.58 0.13 250 / 0.15),
+        transparent 70%
+      ),
+      radial-gradient(
+        35% 35% at 80% 10%,
+        oklch(0.72 0.12 62 / 0.15),
+        transparent 70%
+      ),
+      radial-gradient(
+        45% 45% at 60% 90%,
+        oklch(0.8 0.075 225 / 0.12),
+        transparent 70%
+      );
+    filter: blur(24px);
+    pointer-events: none;
+  }
+}
+
+@utility soft-veil {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-primary) 6%, transparent),
+    transparent 60%
+  );
+}
+
+@keyframes docko-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes docko-float-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes docko-float-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@utility animate-float-a {
+  animation: docko-float-a 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+@utility animate-float-b {
+  animation: docko-float-b 7s ease-in-out infinite 1.5s;
+  will-change: transform;
+}
+
+@utility rise {
+  animation: docko-rise 300ms var(--ease-soft) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom minimalist scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-foreground);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+/* ─── Responsive content-area container ──────────────────────────────────── */
+@utility content-area {
+  width: 100%;
+  max-width: min(80rem, 100%);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+/* ─── Fluid typography tokens ────────────────────────────────────────────── */
+:root {
+  --text-fluid-xs:  clamp(0.6875rem, 0.65rem + 0.2vw, 0.75rem);
+  --text-fluid-sm:  clamp(0.75rem,   0.7rem  + 0.25vw, 0.875rem);
+  --text-fluid-base: clamp(0.875rem, 0.82rem + 0.35vw, 1rem);
+  --text-fluid-lg:  clamp(1rem,      0.9rem  + 0.5vw,  1.125rem);
+  --text-fluid-xl:  clamp(1.125rem,  1rem    + 0.6vw,  1.25rem);
+  --text-fluid-2xl: clamp(1.25rem,   1.1rem  + 0.8vw,  1.5rem);
+  --text-fluid-3xl: clamp(1.5rem,    1.25rem + 1.25vw, 1.875rem);
+}
+
+/* ─── XP pulse: fires when XP is awarded ─────────────────────────────────── */
+@keyframes docko-xp-pulse {
+  0%   { opacity: 0; transform: translateY(4px) scale(0.88); }
+  30%  { opacity: 1; transform: translateY(-6px) scale(1.08); }
+  70%  { opacity: 1; transform: translateY(-2px) scale(1); }
+  100% { opacity: 0; transform: translateY(-14px) scale(0.96); }
+}
+
+@utility animate-xp-pulse {
+  animation: docko-xp-pulse 1.6s var(--ease-soft) forwards;
+}
+
+/* ─── Streak pop: fires on streak increment ──────────────────────────────── */
+@keyframes docko-streak-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  65%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+
+@utility animate-streak-pop {
+  animation: docko-streak-pop 400ms var(--ease-bounce);
+}
+
+/* ─── Timeline dot pulse (active/latest log) ─────────────────────────────── */
+@keyframes docko-dot-ping {
+  75%, 100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@utility timeline-dot-ping {
+  animation: docko-dot-ping 1.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ─── Accessibility: reduced-motion ─────────────────────────────────────────
+   Suppresses all decorative animations when the user prefers reduced motion.
+   This covers both OS-level and browser-level preferences.
+   Note: transitions useful for conveying state changes are kept.
+─────────────────────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Keep visibility transitions for state changes (e.g., offline indicator) */
+  .press {
+    transition: none !important;
+  }
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Print & PDF Optimization ──────────────────────────────────────────────
+   Ensures "Audit PDF" prints a clean, formal academic dossier without website UI chrome.
+─────────────────────────────────────────────────────────────────────────── */
+@media print {
+  header,
+  aside,
+  nav,
+  .print\:hidden,
+  button:not(.print\:keep),
+  [data-print-hidden="true"] {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    overflow: visible !important;
+  }
+
+  .lg\:pl-64 {
+    padding-left: 0 !important;
+  }
+
+  .bento,
+  .raised,
+  article,
+  section {
+    break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #cbd5e1 !important;
+    background: #ffffff !important;
+  }
+}
+
+/* ─── Phone-Responsive Layout & Viewport Width Calculations ───────────────
+   Guarantees every card, container, and child element strictly fits within the
+   phone's screen width on all mobile devices (iPhone, Galaxy, Pixel, etc.).
+─────────────────────────────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  /* Clamps all top-level main blocks & cards to exact phone width minus container padding */
+  main > *,
+  main section,
+  main article,
+  main .bento,
+  main .raised,
+  main form {
+    width: 100% !important;
+    max-width: calc(100vw - 24px) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Nested elements inside cards must not exceed 100% of their parent card */
+  main section *,
+  main article *,
+  main .bento *,
+  main .raised * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Prevent media, inputs, buttons, and embeds from pushing beyond viewport */
+  img,
+  svg,
+  video,
+  canvas,
+  iframe,
+  input,
+  select,
+  textarea,
+  button {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Ensure text wrapping on small screens */
+  .min-w-0,
+  p,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  span,
+  label {
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+}
